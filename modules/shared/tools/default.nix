@@ -20,6 +20,14 @@
         builtins.readFile ./txt2htmlPreview.sh
       );
 
+      cycleAudioSink = pkgs.writeShellScriptBin "cycle-audio-sink" (
+        builtins.readFile ./cycle-audio-sink.sh
+      );
+
+      listAudioSinks = pkgs.writeShellScriptBin "list-audio-sinks" (
+        builtins.readFile ./list-audio-sinks.sh
+      );
+
       groovy-lint = pkgs.buildNpmPackage (finalAttrs: {
         pname = "npm-groovy-lint";
         version = "17.0.5";
@@ -45,6 +53,8 @@
       home.packages = [
         gpgHelper
         txt2htmlPreview
+        cycleAudioSink
+        listAudioSinks
         groovy-lint
       ];
     };

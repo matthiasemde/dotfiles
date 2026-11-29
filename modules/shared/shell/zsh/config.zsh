@@ -140,6 +140,24 @@ __fzf_git_checkout_widget() {
 zle -N __fzf_git_checkout_widget
 bindkey '^T^B' __fzf_git_checkout_widget
 
+# Create a widget for interactively switching the default audio sink.
+# Lines look like: id<TAB>description<TAB>node.name<TAB>default
+# Note: fzf replaces {} with a shell-quoted line, so the preview does not add
+# its own quotes, while --on-select is substituted literally by fzf_ui and
+# therefore needs quotes around {}.
+__fzf_audio_sink_widget() {
+  fzf_ui \
+    "list-audio-sinks" \
+    'wpctl inspect "$(printf %s {} | cut -f1)"' \
+    --preview-location=bottom \
+    --nowrap \
+    --on-select='wpctl set-default "$(printf %s "{}" | cut -f1)"'
+}
+
+# Register the audio sink widget and assign a shortcut
+zle -N __fzf_audio_sink_widget
+bindkey '^T^A' __fzf_audio_sink_widget
+
 # Load p10k config
 source_if_exists ~/.p10k.zsh
 

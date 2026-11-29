@@ -10,6 +10,10 @@
 
     {
       dotfiles.hostname = "vogel";
+
+      dotfiles.audio.disabledSinks = [
+        "alsa_output.pci-0000_08_00.1.hdmi-stereo" # disable DELL S2721QS
+      ];
       dotfiles.atuin = {
         syncAddress = "http://atuin.mahler.local";
         ai.server = "http://atuin-ai.mahler.local";
