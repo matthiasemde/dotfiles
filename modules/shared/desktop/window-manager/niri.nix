@@ -117,6 +117,7 @@
             "Mod+R".action.switch-preset-column-width = [ ];
             "Mod+Shift+R".action.switch-preset-column-width-back = [ ];
             "Mod+F".action.maximize-column = [ ];
+            "Mod+F11".action.toggle-window-rule-opacity = [ ];
             "Mod+F12".action.fullscreen-window = [ ];
 
             "Mod+W".action.close-window = [ ];
@@ -159,6 +160,11 @@
               "playerctl"
               "previous"
             ];
+
+            # Cycle the default audio sink (the quickshell island shows the
+            # active sink when hovered; pick a specific one via Ctrl+T Ctrl+A
+            # in the terminal or the volume layer in quickshell)
+            "Mod+A".action.spawn = [ "cycle-audio-sink" ];
           };
         };
       };
