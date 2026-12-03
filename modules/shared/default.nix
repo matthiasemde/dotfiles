@@ -90,6 +90,16 @@
         ];
       };
 
+      home.shellAliases = {
+        ll = "eza -alg";
+        c = "clear";
+        size = "du -sh";
+        untar = "tar -xvf";
+        which = "type";
+        mem = "/usr/bin/time -f \"%M\"kb";
+        sops = "EDITOR=vim sops";
+      };
+
       programs.yazi = {
         enable = true;
         shellWrapperName = "y";

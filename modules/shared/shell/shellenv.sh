@@ -27,14 +27,6 @@ export FZF_DEFAULT_OPTS=" \
 # Zoxide: suppress startup warnings
 export _ZO_DOCTOR=0
 
-alias ll="eza -la"
-alias c="clear"
-alias size="du -sh"
-alias untar="tar -xvf"
-alias which="type"
-alias mem="/usr/bin/time -f \"%M\"kb"
-alias sops="EDITOR=vim sops"
-
 ## #############################################################
 ## alias functions for git
 ## #############################################################
