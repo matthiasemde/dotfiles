@@ -37,6 +37,7 @@
         screen
         shfmt
         sops
+        vim
         inetutils
         devcontainer
         unzip
@@ -59,8 +60,8 @@
 
       # Environment variables
       home.sessionVariables = {
-        EDITOR = "code --wait";
-        VISUAL = "code --wait";
+        EDITOR = lib.mkDefault (if config.dotfiles.desktop.enable then "code --wait" else "vim");
+        VISUAL = lib.mkDefault config.home.sessionVariables.EDITOR;
         SHELL = "${pkgs.zsh}/bin/zsh";
       };
 
