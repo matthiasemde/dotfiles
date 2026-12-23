@@ -126,7 +126,7 @@ Set `dotfiles.autoUpdate.flake` to change the flake reference or
 ## Checks
 
 Public CI runs formatting, flake checks, and activation-derivation evaluation for
-the supported personal targets without checking out work. It also rejects
+every public target without checking out work. It also rejects
 non-public input sources in the public lock graph.
 
 Run `nix fmt -- --fail-on-change` and `nix flake check` in each flake directory.
