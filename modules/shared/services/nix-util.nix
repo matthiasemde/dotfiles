@@ -57,8 +57,10 @@
         Unit.X-SwitchMethod = "keep-old";
         Service = {
           Type = "oneshot";
-          ExecStart = ''
-            ${pkgs.nix}/bin/nix run nixpkgs#home-manager -- switch --refresh --flake ${lib.escapeShellArg autoUpdate.flake}
+          ExecStart = pkgs.writeShellScript "home-manager-auto-update" ''
+            export PATH="${pkgs.nix}/bin:$PATH"
+            exec ${config.programs.home-manager.package}/bin/home-manager switch \
+              --refresh --flake ${lib.escapeShellArg autoUpdate.flake}
           '';
         };
       };
