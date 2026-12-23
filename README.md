@@ -63,8 +63,8 @@ Add a top-level module under `modules/personal/hosts/` (or `work/modules/hosts/`
 }
 ```
 
-No additional imports list is necessary. Omit the desktop settings for headless
-hosts. Generic profiles remain headless unless their profile enables a desktop.
+No additional imports list is necessary. The wallpaper is optional; without it,
+swaybg won't autostart. Omit the desktop settings for headless hosts.
 
 ## Install
 
@@ -92,15 +92,12 @@ This builds and activates shared and work settings together, not in two steps.
 |---|---|---|
 | `~/dotfiles` | `matthias` | Personal, generic/headless |
 | `~/dotfiles` | `matthias@vogel` | Personal desktop |
-| `~/dotfiles` | `matthias@hindemith` | Retained host with an existing invalid desktop option |
+| `~/dotfiles` | `matthias@hindemith` | Personal desktop |
 | `~/dotfiles/work` | `emdem` | Work, generic/headless |
 | `~/dotfiles/work` | `emdem@bemba` | Work on bemba, currently headless |
 
 Use `--flake ~/dotfiles#matthias@vogel` to select a target explicitly.
 Work targets are intentionally no longer exported by the public root flake.
-The existing hindemith error is not fixed by this refactor: its boolean
-`dotfiles.desktop` must eventually become an option set with an appropriate
-wallpaper.
 
 ## Update
 
@@ -130,8 +127,7 @@ Set `dotfiles.autoUpdate.flake` to change the flake reference or
 
 Public CI runs formatting, flake checks, and activation-derivation evaluation for
 the supported personal targets without checking out work. It also rejects
-non-public input sources in the public lock graph. The known hindemith error is
-documented above and excluded from supported-target evaluation.
+non-public input sources in the public lock graph.
 
 Run `nix fmt -- --fail-on-change` and `nix flake check` in each flake directory.
 The formatter excludes `work/**` when run from the public root so that each Git

@@ -107,9 +107,10 @@
           enable = mkEnableOption "desktop";
 
           wallpaper = mkOption {
-            type = types.str;
-            example = "./wallpaper.png";
-            description = "Path to the wallpaper image.";
+            type = types.nullOr types.str;
+            default = null;
+            example = "/path/to/wallpaper.png";
+            description = "Wallpaper image path, or null to skip swaybg autostart.";
           };
         };
 

@@ -1,15 +1,4 @@
 { ... }:
 {
-  dotfiles.hosts.hindemith.module =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
-
-    {
-      dotfiles.hostname = "hindemith";
-      dotfiles.desktop = true;
-    };
+  dotfiles.hosts.hindemith.module.dotfiles.desktop.enable = true;
 }

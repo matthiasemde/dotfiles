@@ -7,8 +7,11 @@
       lib,
       ...
     }:
+    let
+      desktop = config.dotfiles.desktop;
+    in
     {
-      config = lib.mkIf config.dotfiles.desktop.enable {
+      config = lib.mkIf desktop.enable {
 
         home.packages = with pkgs; [
           swaybg
@@ -52,11 +55,11 @@
           };
         };
 
-        xdg.configFile."autostart/swaybg.desktop".text = ''
+        xdg.configFile."autostart/swaybg.desktop".text = lib.mkIf (desktop.wallpaper != null) ''
           [Desktop Entry]
           Type=Application
           Name=Wallpaper
-          Exec=${pkgs.swaybg}/bin/swaybg -m fill -i ${config.dotfiles.desktop.wallpaper}
+          Exec=${pkgs.swaybg}/bin/swaybg -m fill -i ${desktop.wallpaper}
           X-GNOME-Autostart-enabled=true
         '';
 
