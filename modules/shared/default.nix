@@ -8,9 +8,6 @@
       ...
     }:
     {
-      dotfiles.autoUpdate.enable = true;
-      dotfiles.nixGc.enable = true;
-
       # Home Manager state version
       home.stateVersion = "25.05";
 

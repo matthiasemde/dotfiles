@@ -110,9 +110,8 @@ cd ~/dotfiles/work && nix flake update
 ```
 
 The common profile enables automatic Home Manager updates at `04:40` and daily
-Nix garbage collection. Personal updates use `github:matthiasemde/dotfiles`;
-work updates use `git+ssh://git@github.com/memmvtec/dotfiles.git`.
-The services are defined in `modules/shared/services.nix` and can be overridden
+Nix garbage collection. Each flake sets its update source via `dotfiles.flakeRef`.
+The services are defined in `modules/shared/services/nix-util.nix` and can be overridden
 in a profile's or host's Home Manager module:
 
 ```nix
